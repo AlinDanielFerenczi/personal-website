@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How Runtime SSR Led to Soft 404s | Alan Ferenczi</title>
+    <meta
+      name="description"
+      content="A Nuxt case study on runtime SSR, soft 404 growth in Google Search Console, and the prerendering setup used to fix indexing."
+    />
+    <meta name="author" content="Alan D. Ferenczi" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0c0c15" />
+    <link
+      rel="canonical"
+      href="https://alandferenczi.com/guides/ssr-soft-404-prerendering/"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/guides/article.css" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Alan D. Ferenczi" />
+    <meta property="og:title" content="How Runtime SSR Led to Soft 404s" />
+    <meta
+      property="og:description"
+      content="A Nuxt case study on fixing soft 404 growth with prerendering."
+    />
+    <meta
+      property="og:url"
+      content="https://alandferenczi.com/guides/ssr-soft-404-prerendering/"
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="How Runtime SSR Led to Soft 404s" />
+    <meta
+      name="twitter:description"
+      content="A Nuxt case study on fixing soft 404 growth with prerendering."
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "How Runtime SSR Led to Soft 404s",
+        "description": "A Nuxt case study on runtime SSR, soft 404 growth in Google Search Console, and the prerendering setup used to fix indexing.",
+        "author": {
+          "@type": "Person",
+          "name": "Alan D. Ferenczi",
+          "url": "https://alandferenczi.com/"
+        },
+        "mainEntityOfPage": "https://alandferenczi.com/guides/ssr-soft-404-prerendering/"
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#article">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand" href="/">Alan (Alin) Ferenczi</a>
+      <a class="home-link" href="/">Back to home</a>
+    </header>
+
+    <main id="article">
+      <article>
+        <header class="article-header">
+          <p class="eyebrow">Technical SEO case study</p>
+          <h1>How runtime SSR led to soft 404s</h1>
+          <p class="lead">
+            Google Search Console showed a rise in soft 404s on my
+            server-rendered site. Prerendering the routes in Nuxt stopped the
+            increase.
+          </p>
+        </header>
+
+        <section aria-labelledby="problem">
+          <h2 id="problem">The problem</h2>
+          <p>
+            The routes existed and worked for users. Google still classified
+            more of them as soft 404s. Search Console also indicated Google
+            expected the server to overload.
+          </p>
+          <p>
+            <a
+              href="https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors#soft-404-errors"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Google defines a soft 404</a
+            >
+            as a URL returning <code>200 OK</code> while showing missing, empty,
+            or error content. Google also lists server errors and slow resources
+            as reasons valid pages load as blank or nearly blank.
+          </p>
+        </section>
+
+        <section aria-labelledby="cause">
+          <h2 id="cause">What runtime SSR changed</h2>
+          <p>
+            Each crawler request started server work. Nuxt rendered the route
+            and fetched its data before sending HTML. A slow or failed render
+            risked sending thin content, an error state, or an incomplete
+            response.
+          </p>
+          <div class="flow" aria-label="Runtime rendering request flow">
+            <span>Googlebot request</span>
+            <span>Runtime render</span>
+            <span>Data fetch</span>
+            <span>HTML</span>
+          </div>
+          <p>
+            This diagnosis came from timing. Soft 404s increased under runtime
+            SSR. They stopped increasing after the same routes moved to static
+            output.
+          </p>
+        </section>
+
+        <section aria-labelledby="fix">
+          <h2 id="fix">The Nuxt fix</h2>
+          <pre><code>export default defineNuxtConfig({
+  nitro: {
+    prerender: {
+      crawlLinks: true,
+      failOnError: false,
+      routes: [
+        '/root-route-1',
+        '/root-route-2',
+      ],
+    },
+  },
+})</code></pre>
+          <p>
+            <code>crawlLinks</code> follows internal links during the build. The
+            route list covers pages outside the crawler path.
+            <a
+              href="https://nuxt.com/docs/4.x/getting-started/prerendering"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Nuxt documents both methods</a
+            >.
+          </p>
+          <p>
+            <code>failOnError: false</code> lets the build finish after a failed
+            route. I checked generated output after each build. Set the value to
+            <code>true</code> when a missing prerender should stop deployment.
+          </p>
+        </section>
+
+        <section aria-labelledby="result">
+          <h2 id="result">Why prerendering worked</h2>
+          <ul>
+            <li>Nuxt generated complete HTML during the build.</li>
+            <li>
+              The server stopped rendering listed routes for every crawler
+              request.
+            </li>
+            <li>Googlebot received fast, consistent page content.</li>
+            <li>The soft 404 increase stopped after deployment.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="check">
+          <h2 id="check">How to check your site</h2>
+          <ol>
+            <li>Inspect affected URLs in Search Console.</li>
+            <li>Compare returned HTML with the rendered page.</li>
+            <li>Review server logs around Googlebot requests.</li>
+            <li>Prerender stable public routes.</li>
+            <li>Monitor soft 404s after Google recrawls them.</li>
+          </ol>
+          <p>
+            Next.js, SvelteKit, Angular, and other SSR systems offer static generation or prerendering as well.
+            The goal stays the same: serve complete HTML
+            without runtime rendering for every crawl.
+          </p>
+        </section>
+
+        <section class="article-cta" aria-labelledby="cta-title">
+          <h2 id="cta-title">Are you a founder looking for your next growth strategy?</h2>
+          <div class="booking-frame">
+            <iframe
+              src="https://cal.com/alin-ferenczi/discovery-call?embed=true"
+              title="Book a discovery call with Alan (Alin) D. Ferenczi"
+              loading="lazy"
+              allow="payment"
+            ></iframe>
+          </div>
+        </section>
+      </article>
+    </main>
+
+    <footer>
+      <p>Alan (Alin) D. Ferenczi · Fractional Head of Growth</p>
+      <a href="/">Strategy, systems, execution</a>
+    </footer>
+  </body>
+</html>
