@@ -309,6 +309,7 @@ onBeforeUnmount(() => {
         <a href="https://www.linkedin.com/in/alin-daniel-ferenczi" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://www.venture-chain.com" target="_blank" rel="noopener noreferrer">Venture Chain</a>
         <a href="https://www.freequantumcomputing.com" target="_blank" rel="noopener noreferrer">Free Quantum Computing</a>
+        <a href="/guides/fully-automated-growth-processes/">Growth automation guide</a>
         <a href="/guides/ssr-soft-404-prerendering/">SSR soft 404 guide</a>
         <a href="#top">Back to top ↑</a>
       </div>

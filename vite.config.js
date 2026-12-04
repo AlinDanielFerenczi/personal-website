@@ -10,6 +10,7 @@ export default defineConfig({
       input: {
         home: fileURLToPath(new URL('index.html', import.meta.url)),
         ssrSoft404: fileURLToPath(new URL('guides/ssr-soft-404-prerendering/index.html', import.meta.url)),
+        automatedGrowth: fileURLToPath(new URL('guides/fully-automated-growth-processes/index.html', import.meta.url)),
       },
     },
   },
