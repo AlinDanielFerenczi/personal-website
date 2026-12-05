@@ -1257,6 +1257,104 @@ h2 em {
   line-height: 1.7;
 }
 
+.testimonials-section {
+  position: relative;
+  background:
+    radial-gradient(circle at 12% 18%, rgba(225, 42, 251, .08), transparent 25rem),
+    radial-gradient(circle at 88% 82%, rgba(0, 209, 255, .08), transparent 28rem),
+    rgba(255, 255, 255, .62);
+}
+
+.testimonials-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, .45fr);
+  gap: 2rem;
+  align-items: end;
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+}
+
+.testimonials-heading h2 {
+  max-width: 62rem;
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(3.2rem, 6vw, 6.5rem);
+  line-height: .9;
+  letter-spacing: -.04em;
+  text-transform: uppercase;
+}
+
+.testimonials-heading > p {
+  margin: 0;
+  color: #332b5f;
+  line-height: 1.65;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: clamp(3rem, 6vw, 6rem);
+}
+
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 34rem;
+  padding: clamp(1.5rem, 2.5vw, 2.5rem);
+  background: rgba(255, 255, 255, .82);
+  border: 1px solid var(--border-light);
+  border-top: 4px solid var(--magenta);
+  box-shadow: 0 1.5rem 4rem rgba(12, 12, 21, .1);
+}
+
+.testimonial-card:nth-child(2) { border-top-color: var(--cyan); }
+.testimonial-card:nth-child(3) { border-top-color: var(--green); }
+
+.testimonial-card blockquote {
+  margin: 0;
+  color: #242034;
+  font-size: clamp(1rem, 1.2vw, 1.15rem);
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+.testimonial-author {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.testimonial-author img {
+  width: 4rem;
+  height: 4rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testimonial-author a {
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+}
+
+.testimonial-author p {
+  margin: .25rem 0;
+  color: #332b5f;
+  font-size: .78rem;
+  line-height: 1.35;
+}
+
+.testimonial-author span {
+  color: var(--blue);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
 .cta-section {
   position: relative;
   text-align: center;
@@ -1611,6 +1709,15 @@ footer small { color: #332b5f; }
 
   .fit-list li:nth-child(2) {
     border-right: 0;
+  }
+
+  .testimonials-heading,
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonial-card {
+    min-height: 0;
   }
 
   footer {

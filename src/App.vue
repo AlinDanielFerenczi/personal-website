@@ -61,6 +61,33 @@ const achievements = [
   },
 ]
 
+const testimonials = [
+  {
+    name: 'Antonel Ovidiu Vantur',
+    role: 'Co-Founder & CTO at Cleanifiq · Founder & Software Engineer',
+    region: 'UK',
+    image: '/testimonials/antonel-ovidiu-vantur.jpg',
+    profile: 'https://www.linkedin.com/in/antonel-ovidiu-vantur-a6a455116/',
+    quote: 'I have worked with Alan (and continue to collaborate with him) on growth advisory work for Cleanifiq. I can confidently say that his expertise and recommendations helped us grow in the right direction from the very first month of our collaboration, and his advice has been of real value to Cleanifiq. At the same time, he is highly technical, has a solid background in investments, and understands customer expectations very well. He is definitely worth having on your team. If you ever have the opportunity to work with him, I highly recommend it.',
+  },
+  {
+    name: 'Big Laurentiu',
+    role: 'Senior Software Engineer',
+    region: 'US',
+    image: '/testimonials/big-laurentiu.jpg',
+    profile: 'https://www.linkedin.com/in/big-laurentiu-304598165/',
+    quote: 'I’ve worked with Alan across multiple projects/ personal projects and businesses, and what really stands out is his ability to look at things from a business perspective. He’s great at challenging ideas, spotting opportunities, and turning messy problems into practical solutions. He’s the kind of person I’d genuinely trust to bounce business decisions off and would happily recommend as a business advisor.',
+  },
+  {
+    name: 'Vlad Mihanta',
+    role: 'Founder, Stories of Data & Embedsy',
+    region: 'Romania',
+    image: '/testimonials/vlad-mihanta.jpg',
+    profile: 'https://www.linkedin.com/in/vlad-mihanta/',
+    quote: "Alan has acted as an advisor for a couple of months now and the impact in the 2 businesses I run was felt immediately. He's helped me to\n\n- Identify the most important places where I should focus my efforts\n- Guide and challenge my thinking process\n- Define and follow-through with the business strategy\n- Implement practical GTM and market visibility techniques\n- Assist with specific prospects and leads through my conversations with them",
+  },
+]
+
 const services = [
   {
     number: '01',
@@ -283,6 +310,27 @@ onBeforeUnmount(() => {
             <li><p>You care about long term results, not short hype.</p></li>
           </ul>
         </div>
+        </div>
+      </section>
+
+      <section id="testimonials" class="testimonials-section" data-journey-scene aria-labelledby="testimonials-title">
+        <div class="section-label"><span>06</span> Client testimonials</div>
+        <div class="testimonials-heading">
+          <h2 id="testimonials-title">Trusted by founders and builders</h2>
+          <p>Growth advisory across the UK, US, and Romania.</p>
+        </div>
+        <div class="testimonial-grid">
+          <article v-for="testimonial in testimonials" :key="testimonial.name" class="testimonial-card">
+            <blockquote>“{{ testimonial.quote }}”</blockquote>
+            <div class="testimonial-author">
+              <img :src="testimonial.image" :alt="testimonial.name" width="100" height="100" loading="lazy" decoding="async" />
+              <div>
+                <a :href="testimonial.profile" target="_blank" rel="noopener noreferrer">{{ testimonial.name }} ↗</a>
+                <p>{{ testimonial.role }}</p>
+                <span>{{ testimonial.region }}</span>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
