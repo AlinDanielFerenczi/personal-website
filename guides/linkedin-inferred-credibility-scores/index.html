@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LinkedIn Inferred Credibility Scores: Free CSV Reader</title>
+    <meta
+      name="description"
+      content="Learn what LinkedIn inferred credibility scores mean, download your data, improve the signals behind your scores, and chart your CSV in your browser."
+    />
+    <meta name="author" content="Alan D. Ferenczi" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0c0c15" />
+    <link
+      rel="canonical"
+      href="https://alandferenczi.com/guides/linkedin-inferred-credibility-scores/"
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/guides/article.css" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Alan D. Ferenczi" />
+    <meta property="og:title" content="LinkedIn Inferred Credibility Scores" />
+    <meta
+      property="og:description"
+      content="Read your LinkedIn credibility export with a private, browser-only CSV tool."
+    />
+    <meta
+      property="og:url"
+      content="https://alandferenczi.com/guides/linkedin-inferred-credibility-scores/"
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="LinkedIn Inferred Credibility Scores" />
+    <meta
+      name="twitter:description"
+      content="Read your LinkedIn credibility export with a private, browser-only CSV tool."
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "headline": "LinkedIn Inferred Credibility Scores",
+            "description": "A guide and browser-only CSV reader for LinkedIn inferred credibility scores.",
+            "author": {
+              "@type": "Person",
+              "name": "Alan D. Ferenczi",
+              "url": "https://alandferenczi.com/"
+            },
+            "mainEntityOfPage": "https://alandferenczi.com/guides/linkedin-inferred-credibility-scores/"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "LinkedIn Inferred Credibility Score CSV Reader",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any web browser",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="credibility-guide">
+    <a class="skip-link" href="#article">Skip to content</a>
+
+    <header class="site-header">
+      <a class="brand" href="/">Alan (Alin) Ferenczi</a>
+      <a class="home-link" href="/">Back to home</a>
+    </header>
+
+    <main id="article">
+      <article>
+        <header class="article-header">
+          <h1>LinkedIn inferred credibility scores</h1>
+          <p class="lead">
+            LinkedIn estimates your notability and knowledge from your profile
+            and activity. You can download your archive, then turn its CSV into private
+            charts below and learn more about the contents.
+          </p>
+        </header>
+
+        <section class="score-reader" aria-labelledby="reader-title">
+          <div class="tool-heading">
+            <h2 id="reader-title">Visualize your scores</h2>
+          </div>
+          <p>
+            Choose <code>Inferred Credibility Scores.csv</code> from your
+            unzipped LinkedIn archive. Your file stays in your browser. No
+            upload or account required.
+          </p>
+          <label class="file-drop" id="file-drop">
+            <input id="score-file" type="file" accept=".csv,text/csv" />
+            <strong>Click and choose your CSV</strong>
+            <span>or drop the file here</span>
+          </label>
+          <p
+            class="tool-status"
+            id="tool-status"
+            role="status"
+            aria-live="polite"
+          ></p>
+          <div id="score-results" class="score-results" hidden>
+            <div
+              id="score-summary"
+              class="score-summary"
+              aria-label="Latest score summary"
+            ></div>
+            <div class="chart-grid">
+              <section class="chart-panel" aria-labelledby="notability-title">
+                <h3 id="notability-title">Notability criteria</h3>
+                <p>Latest recorded score for each criterion, out of 5.</p>
+                <div id="notability-chart" class="bar-chart"></div>
+              </section>
+              <section class="chart-panel" aria-labelledby="topics-title">
+                <h3 id="topics-title">Strongest knowledge topics</h3>
+                <p>Latest normalized topic scores, out of 4.</p>
+                <div id="topics-chart" class="bar-chart"></div>
+              </section>
+            </div>
+            <section
+              class="chart-panel timeline-panel"
+              aria-labelledby="timeline-title"
+            >
+              <h3 id="timeline-title">Aggregated notability over time</h3>
+              <p id="timeline-description"></p>
+              <div id="timeline-chart" class="timeline-chart"></div>
+            </section>
+          </div>
+        </section>
+
+        <section aria-labelledby="meaning">
+          <h2 id="meaning">What the scores mean</h2>
+          <p>
+            LinkedIn calls these records topical profile inferences. The help
+            page says LinkedIn estimates your potential knowledge on
+            professional topics and your presence in an industry from profile
+            details such as academic contributions and institutional
+            credibility.
+          </p>
+          <p>Observed exports contain two main score groups:</p>
+          <ul>
+            <li>
+              <strong>Notability.</strong> Criteria such as public reach,
+              thought leadership, media recognition, visibility, and
+              organizational influence. The export also includes an aggregated
+              score from 0 to 5 and a tier from 1 to 4.
+            </li>
+            <li>
+              <strong>Knowledge.</strong> Scores for broad professional topics.
+              Some exports also include named expertise areas with separate
+              evidence categories.
+            </li>
+            <li>
+              <strong>History.</strong> Dated columns show score snapshots.
+              Empty cells mean no score was recorded for that row on that date.
+            </li>
+          </ul>
+          <p>
+            LinkedIn states these inferences do not appear on your profile and
+            are not shared with recruiters or employers. They are also saying
+            that inferences help personalize content, jobs, and ads. No official
+            source confirms that the scores in this CSV set your post reach,
+            profile rank, or hiring outcome but can be a good benchmarch.
+          </p>
+        </section>
+
+        <section aria-labelledby="download">
+          <h2 id="download">Where to get your CSV</h2>
+          <ol>
+            <li>
+              Use a computer. LinkedIn does not offer this download on mobile.
+            </li>
+            <li>Open your LinkedIn <strong>Settings &amp; Privacy</strong>.</li>
+            <li>Select <strong>Data Privacy</strong>.</li>
+            <li>
+              Under <strong>How LinkedIn uses your data</strong>, select
+              <strong>Download your data</strong>.
+            </li>
+            <li>Request the larger archive, then wait for LinkedIn's email.</li>
+            <li>Download the archive within 72 hours and unzip it.</li>
+            <li>Look for <code>Inferred Credibility Scores.csv</code>.</li>
+          </ol>
+          <p>
+            LinkedIn says a larger archive arrives within 24 hours. Some
+            accounts or archives lack this file. LinkedIn only includes
+            categories applicable to your account.
+          </p>
+          <p>
+            <a
+              href="https://www.linkedin.com/help/linkedin/answer/a1339364"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Read LinkedIn's official data download instructions</a
+            >.
+          </p>
+        </section>
+
+        <section aria-labelledby="improve">
+          <h2 id="improve">How to increase your scores</h2>
+          <p>
+            LinkedIn does not publish any formulas. No action guarantees a higher
+            score but if you improve the evidence behind each inference there's a high chance to see results.
+          </p>
+          <ul>
+            <li>
+              <strong>Make your target expertise clear.</strong> Use consistent
+              terms in your headline, About section, roles, skills, projects,
+              and featured work.
+            </li>
+            <li>
+              <strong>Add evidence.</strong> Record degrees, certifications,
+              publications, awards, speaking work, patents, and measurable role
+              outcomes.
+            </li>
+            <li>
+              <strong>Publish your work.</strong> Share useful posts,
+              articles, documents, and case studies around a small set of topics
+              tied to your work.
+            </li>
+            <li>
+              <strong>Build external proof.</strong> Add legitimate media
+              coverage, event appearances, organizational leadership, and public
+              work to the relevant profile sections. (unclear if LinkedIn pulls external data or not)
+            </li>
+            <li>
+              <strong>Measure progress over time.</strong> Save a baseline export. Request
+              another archive after major profile or career updates + some time for data to get updated, then
+              compare dated snapshots.
+            </li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="sources">
+          <h2 id="sources">Primary sources</h2>
+          <ul>
+            <li>
+              <a
+                href="https://www.linkedin.com/help/linkedin/answer/a1339364"
+                target="_blank"
+                rel="noopener noreferrer"
+                >LinkedIn Help: Download your data</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/help/linkedin/answer/a1337820"
+                target="_blank"
+                rel="noopener noreferrer"
+                >LinkedIn Help: Inferences we make about you</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/legal/privacy-policy"
+                target="_blank"
+                rel="noopener noreferrer"
+                >LinkedIn Privacy Policy</a
+              >
+            </li>
+          </ul>
+        </section>
+
+        <guide-cta></guide-cta>
+      </article>
+    </main>
+
+    <footer>
+      <p>Alan (Alin) D. Ferenczi · Fractional Head of Growth</p>
+      <a href="/">Strategy, systems, execution</a>
+    </footer>
+    <script type="module" src="/src/linkedinCredibility.js"></script>
+    <script type="module" src="/src/guideCta.js"></script>
+  </body>
+</html>
