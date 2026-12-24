@@ -348,6 +348,13 @@ onBeforeUnmount(() => {
           ></iframe>
         </div>
       </section>
+
+      <section id="articles" class="articles-section" aria-labelledby="articles-title">
+        <h2 id="articles-title">Articles &amp; Insights</h2>
+        <a href="https://www.linkedin.com/pulse/why-your-company-needs-growth-advisor-alan-d-ferenczi-0pruf/" target="_blank" rel="noopener noreferrer">
+          Why Your Company Needs a Growth Advisor <span aria-hidden="true">↗</span>
+        </a>
+      </section>
     </main>
 
     <footer>

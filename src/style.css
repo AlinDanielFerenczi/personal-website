@@ -1396,6 +1396,26 @@ h2 em {
   border-color: var(--paper);
 }
 
+.articles-section {
+  position: relative;
+  background: var(--paper-warm);
+  border-top: 1px solid var(--border-light);
+}
+
+.articles-section h2 {
+  margin: 0 0 1.25rem;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 800;
+  letter-spacing: -.035em;
+}
+
+.articles-section a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
 footer {
   display: grid;
   grid-template-columns: 1fr auto;
